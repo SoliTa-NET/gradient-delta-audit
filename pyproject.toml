@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grad-delta-audit"
+version = "0.1.0"
+description = "Inspect weak gradient differences on a shared PyTorch forward graph"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.0"]
+
+[project.optional-dependencies]
+qwen = ["transformers>=4.43,<6", "safetensors>=0.4"]
+
+[project.scripts]
+grad-delta-audit = "grad_delta.__main__:main"
+
+[tool.setuptools]
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+
+[tool.setuptools.packages.find]
+include = ["grad_delta*"]
+
+[tool.setuptools.package-data]
+grad_delta = ["fixtures/*.json"]

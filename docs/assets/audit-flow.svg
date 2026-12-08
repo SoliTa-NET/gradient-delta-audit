@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-labelledby="title desc">
+  <title id="title">Three ways to inspect a gradient difference</title>
+  <desc id="desc">From a shared forward graph, compare separate VJPs, a direct delta-seed VJP, and optionally the full loss difference. Inspect their paths and an optional reference in a report.</desc>
+  <rect x="0.5" y="0.5" width="1199" height="479" rx="17" fill="#ffffff" stroke="#dbe3ed"/>
+  <text x="42" y="48" fill="#142338" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-size="23" font-weight="650">One forward graph. Three ways to inspect the difference.</text>
+  <text x="42" y="78" fill="#52657a" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-size="15">Compare the paths before trusting a small gradient signal.</text>
+
+  <rect x="42" y="103" width="1116" height="62" rx="10" fill="#eff4fa"/>
+  <text x="62" y="130" fill="#334e69" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.1">SHARED FORWARD</text>
+  <text x="62" y="151" fill="#142b45" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-size="15">Output y = f(θ), selected parameters θ, and two output seeds vₐ and vᵦ</text>
+
+  <line x1="220" y1="165" x2="220" y2="190" stroke="#b7c5d5" stroke-width="2"/>
+  <line x1="600" y1="165" x2="600" y2="190" stroke="#b7c5d5" stroke-width="2"/>
+  <line x1="980" y1="165" x2="980" y2="190" stroke="#b7c5d5" stroke-width="2" stroke-dasharray="4 4"/>
+
+  <rect x="42" y="190" width="355" height="137" rx="12" fill="#fff9f6" stroke="#f1d8cd"/>
+  <rect x="422" y="190" width="356" height="137" rx="12" fill="#f2faf7" stroke="#cce9df"/>
+  <rect x="803" y="190" width="355" height="137" rx="12" fill="#f7f6fc" stroke="#e1dcf1"/>
+  <text x="62" y="219" fill="#a34c35" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1">01 / SEPARATE VJPS</text>
+  <text x="442" y="219" fill="#087d6b" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1">02 / DIRECT DELTA SEED</text>
+  <text x="823" y="219" fill="#6155a4" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1">03 / LOSS DIFFERENCE · OPTIONAL</text>
+  <text x="62" y="265" fill="#26384b" font-family="Georgia, Times New Roman, serif" font-size="27">Jᵀvₐ − Jᵀvᵦ</text>
+  <text x="442" y="265" fill="#26384b" font-family="Georgia, Times New Roman, serif" font-size="27">JᵀΔv</text>
+  <text x="823" y="265" fill="#26384b" font-family="Georgia, Times New Roman, serif" font-size="27">∇θ(Lₐ − Lᵦ)</text>
+  <text x="62" y="300" fill="#52657a" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-size="14">Two VJPs, then subtract</text>
+  <text x="442" y="300" fill="#52657a" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-size="14">Form Δv, then do one VJP</text>
+  <text x="823" y="300" fill="#52657a" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-size="14">Full loss graph; may bypass y</text>
+
+  <line x1="220" y1="327" x2="220" y2="352" stroke="#b7c5d5" stroke-width="2"/>
+  <line x1="600" y1="327" x2="600" y2="352" stroke="#b7c5d5" stroke-width="2"/>
+  <line x1="980" y1="327" x2="980" y2="352" stroke="#b7c5d5" stroke-width="2"/>
+  <rect x="42" y="352" width="1116" height="68" rx="10" fill="#142b45"/>
+  <text x="64" y="381" fill="#b9cde2" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1">DIAGNOSTIC REPORT + DETACHED GRADIENTS</text>
+  <text x="64" y="403" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-size="15">Compare paths · inspect effective seed norms · add an optional, clearly defined reference</text>
+  <text x="42" y="452" fill="#687b8d" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-size="12">J denotes the Jacobian at the selected forward state. A path difference alone is not an accuracy verdict.</text>
+</svg>

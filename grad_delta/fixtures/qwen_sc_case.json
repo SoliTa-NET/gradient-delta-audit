@@ -1,0 +1,19 @@
+{
+  "case_id": "gsm8k_previous_qwen25_sample_0",
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "model_safetensors_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+  "config_sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+  "valid_vocabulary_size": 151665,
+  "dataset": "GSM8K test; source revision 3101c7d5072418e28b9008a6636bde82a006892c",
+  "question": "A robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?",
+  "response": "6",
+  "response_ended_eos": true,
+  "sample_reward": 0.0,
+  "historical_group_advantage": -0.4651291008662402,
+  "historical_sampling": "The first response to the first of eight previously human-selected short GSM8K questions. Qwen2.5-0.5B-Instruct BF16 HF generate, temperature 1, top-p 1, top-k disabled, 16 answers; this case retains one response and its historical group-normalized advantage.",
+  "prompt_ids": [151644, 8948, 198, 2610, 525, 1207, 16948, 11, 3465, 553, 54364, 14817, 13, 1446, 525, 264, 10950, 17847, 13, 151645, 198, 151644, 872, 198, 32, 62619, 4990, 220, 17, 48839, 315, 6303, 23788, 323, 4279, 429, 1753, 4158, 23788, 13, 220, 2585, 1657, 48839, 304, 2790, 1558, 432, 1896, 5267, 20841, 448, 1172, 279, 1590, 7546, 11, 304, 279, 3561, 21806, 25, 366, 11662, 14276, 3155, 537, 10339, 13, 151645, 198, 151644, 77091, 198],
+  "response_ids": [21, 151645],
+  "prompt_response_sha256": "ef90e96144ba560375a87a48f3ae2562e2cd543b186bccc5b8a7d8d310e0020c",
+  "provenance": "The question and sampled answer were recorded in the authors' prior Qwen2.5 GSM8K experiment. Reconstructed token IDs match the recorded prompt/response hash. The original sampler distribution and actor state are not included; this example constructs a new FP32 teacher-forced q and is not a replay of the historical actor or sampler."
+}

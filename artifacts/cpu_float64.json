@@ -1,0 +1,897 @@
+{
+  "schema_version": "0.1",
+  "experiment": "synthetic_fixed_mask_weak_gradient",
+  "synthetic": true,
+  "random_seed": 20261201,
+  "device": "cpu",
+  "dtype": "float64",
+  "shape": {
+    "batch": 16,
+    "input": 32,
+    "hidden": 32,
+    "output": 24
+  },
+  "definition": "v_a = common + alpha * perturbation; v_b = common. The reference target is J^T(alpha * perturbation). Loss coefficients are cast individually to the output dtype. This is a controlled example, not a real training workload or a guarantee for other graphs.",
+  "rows": [
+    {
+      "scale": 1.0,
+      "audit": {
+        "schema_version": "0.1",
+        "contract": "First-order VJPs at one supplied output; full loss gradients may include other paths.",
+        "environment": {
+          "python": "3.13.14",
+          "pytorch": "2.14.0+cu130",
+          "cuda_runtime": "13.0",
+          "device": "cpu",
+          "device_name": "AMD64",
+          "float32_matmul_precision": "highest",
+          "deterministic_algorithms": false,
+          "cuda_matmul_allow_tf32": false,
+          "cuda_bf16_reduced_precision_reduction": true
+        },
+        "output": {
+          "shape": [
+            16,
+            24
+          ],
+          "dtype": "float64"
+        },
+        "inputs": {
+          "weight_1": {
+            "shape": [
+              32,
+              32
+            ],
+            "dtype": "float64"
+          }
+        },
+        "seeds": {
+          "seed_a_input_dtype": "float64",
+          "seed_b_input_dtype": "float64",
+          "delta_source": "provided",
+          "delta_constructed_dtype": "float64",
+          "vjp_boundary_dtype": "float64",
+          "effective_a_l2": 27.90532674176104,
+          "effective_b_l2": 18.662060783976237,
+          "effective_direct_delta_l2": 20.160918740699433,
+          "effective_separate_delta_l2": 20.160918740699433,
+          "direct_delta_vs_separate_delta": {
+            "absolute_l2": 1.293818097475946e-15,
+            "denominator_l2": 20.160918740699433,
+            "relative_l2": 6.417456040155937e-17
+          }
+        },
+        "reference": {
+          "description": "Analytic float64 VJP of a two-linear-layer network at the fixed mask; input and second-layer weights are the saved BF16-representable operands. The target is the independently formed float64 alpha * perturbation.",
+          "gradient_l2": 77.1685603162584,
+          "dtypes": {
+            "weight_1": "float64"
+          }
+        },
+        "loss_checks": {
+          "atol": 1e-08,
+          "rtol": 0.0001,
+          "status": "passed_not_a_proof",
+          "reference_compatibility_asserted": true,
+          "checks": {
+            "seed_a_vs_loss": {
+              "absolute_l2": 0.0,
+              "scale_l2": 27.90532674176104,
+              "threshold": 0.0027905426741761043,
+              "passed": true
+            },
+            "seed_b_vs_loss": {
+              "absolute_l2": 0.0,
+              "scale_l2": 18.662060783976237,
+              "threshold": 0.0018662160783976236,
+              "passed": true
+            },
+            "loss_a_full_vs_output_boundary": {
+              "absolute_l2": 0.0,
+              "scale_l2": 105.03868339794292,
+              "threshold": 0.010503878339794293,
+              "passed": true
+            },
+            "loss_b_full_vs_output_boundary": {
+              "absolute_l2": 0.0,
+              "scale_l2": 70.41186139218881,
+              "threshold": 0.007041196139218882,
+              "passed": true
+            }
+          }
+        },
+        "methods": {
+          "separate_vjp": {
+            "aggregate": {
+              "gradient_l2": 77.1685603162584,
+              "absolute_error_l2": 2.672086828758905e-14,
+              "relative_error_l2": 3.4626625374478207e-16,
+              "max_absolute_error": 5.329070518200751e-15
+            },
+            "per_input": {
+              "weight_1": {
+                "gradient_l2": 77.1685603162584,
+                "absolute_error_l2": 2.672086828758905e-14,
+                "relative_error_l2": 3.4626625374478207e-16,
+                "max_absolute_error": 5.329070518200751e-15
+              }
+            },
+            "reference_applied": true
+          },
+          "delta_seed_vjp": {
+            "aggregate": {
+              "gradient_l2": 77.1685603162584,
+              "absolute_error_l2": 0.0,
+              "relative_error_l2": 0.0,
+              "max_absolute_error": 0.0
+            },
+            "per_input": {
+              "weight_1": {
+                "gradient_l2": 77.1685603162584,
+                "absolute_error_l2": 0.0,
+                "relative_error_l2": 0.0,
+                "max_absolute_error": 0.0
+              }
+            },
+            "reference_applied": true
+          },
+          "loss_difference": {
+            "aggregate": {
+              "gradient_l2": 77.1685603162584,
+              "absolute_error_l2": 1.1670526074701405e-14,
+              "relative_error_l2": 1.512342076471599e-16,
+              "max_absolute_error": 1.7763568394002505e-15
+            },
+            "per_input": {
+              "weight_1": {
+                "gradient_l2": 77.1685603162584,
+                "absolute_error_l2": 1.1670526074701405e-14,
+                "relative_error_l2": 1.512342076471599e-16,
+                "max_absolute_error": 1.7763568394002505e-15
+              }
+            },
+            "reference_applied": true
+          }
+        },
+        "comparisons": {
+          "separate_vs_delta_seed": {
+            "absolute_l2": 2.672086828758905e-14,
+            "denominator_l2": 77.1685603162584,
+            "relative_l2": 3.4626625374478207e-16
+          },
+          "loss_difference_vs_delta_seed": {
+            "absolute_l2": 1.1670526074701405e-14,
+            "denominator_l2": 77.1685603162584,
+            "relative_l2": 1.512342076471599e-16
+          }
+        },
+        "warnings": [
+          "The selected boundary and backward purity are caller assumptions; numerical checks cannot prove them.",
+          "Direct and separate paths receive different effective seed differences after boundary casting.",
+          "Loss/seed and boundary checks passed at the recorded tolerance; this is not proof of a complete shared boundary."
+        ]
+      },
+      "demo_only_error_decomposition": {
+        "description": "Exact fixed-state analytic VJP of the actual cast boundary seeds separates seed-cast error from subsequent backward/output error. These are vector differences; their norms are not additive.",
+        "separate_vjp": {
+          "seed_cast_only_absolute_l2": 1.1670526074701405e-14,
+          "backward_and_output_rounding_absolute_l2": 2.6645183635629548e-14,
+          "total_absolute_l2": 2.672086828758905e-14,
+          "seed_cast_only_relative_l2": 1.512342076471599e-16,
+          "backward_and_output_rounding_relative_l2": 3.452854831868071e-16
+        },
+        "delta_seed_vjp": {
+          "seed_cast_only_absolute_l2": 0.0,
+          "backward_and_output_rounding_absolute_l2": 0.0,
+          "total_absolute_l2": 0.0,
+          "seed_cast_only_relative_l2": 0.0,
+          "backward_and_output_rounding_relative_l2": 0.0
+        }
+      }
+    },
+    {
+      "scale": 0.1,
+      "audit": {
+        "schema_version": "0.1",
+        "contract": "First-order VJPs at one supplied output; full loss gradients may include other paths.",
+        "environment": {
+          "python": "3.13.14",
+          "pytorch": "2.14.0+cu130",
+          "cuda_runtime": "13.0",
+          "device": "cpu",
+          "device_name": "AMD64",
+          "float32_matmul_precision": "highest",
+          "deterministic_algorithms": false,
+          "cuda_matmul_allow_tf32": false,
+          "cuda_bf16_reduced_precision_reduction": true
+        },
+        "output": {
+          "shape": [
+            16,
+            24
+          ],
+          "dtype": "float64"
+        },
+        "inputs": {
+          "weight_1": {
+            "shape": [
+              32,
+              32
+            ],
+            "dtype": "float64"
+          }
+        },
+        "seeds": {
+          "seed_a_input_dtype": "float64",
+          "seed_b_input_dtype": "float64",
+          "delta_source": "provided",
+          "delta_constructed_dtype": "float64",
+          "vjp_boundary_dtype": "float64",
+          "effective_a_l2": 18.83439272948741,
+          "effective_b_l2": 18.662060783976237,
+          "effective_direct_delta_l2": 2.0160918740699434,
+          "effective_separate_delta_l2": 2.0160918740699434,
+          "direct_delta_vs_separate_delta": {
+            "absolute_l2": 9.803320867608367e-16,
+            "denominator_l2": 2.0160918740699434,
+            "relative_l2": 4.862536769129533e-16
+          }
+        },
+        "reference": {
+          "description": "Analytic float64 VJP of a two-linear-layer network at the fixed mask; input and second-layer weights are the saved BF16-representable operands. The target is the independently formed float64 alpha * perturbation.",
+          "gradient_l2": 7.71685603162584,
+          "dtypes": {
+            "weight_1": "float64"
+          }
+        },
+        "loss_checks": {
+          "atol": 1e-08,
+          "rtol": 0.0001,
+          "status": "passed_not_a_proof",
+          "reference_compatibility_asserted": true,
+          "checks": {
+            "seed_a_vs_loss": {
+              "absolute_l2": 0.0,
+              "scale_l2": 18.83439272948741,
+              "threshold": 0.0018834492729487408,
+              "passed": true
+            },
+            "seed_b_vs_loss": {
+              "absolute_l2": 0.0,
+              "scale_l2": 18.662060783976237,
+              "threshold": 0.0018662160783976236,
+              "passed": true
+            },
+            "loss_a_full_vs_output_boundary": {
+              "absolute_l2": 0.0,
+              "scale_l2": 70.91833965994478,
+              "threshold": 0.0070918439659944784,
+              "passed": true
+            },
+            "loss_b_full_vs_output_boundary": {
+              "absolute_l2": 0.0,
+              "scale_l2": 70.41186139218881,
+              "threshold": 0.007041196139218882,
+              "passed": true
+            }
+          }
+        },
+        "methods": {
+          "separate_vjp": {
+            "aggregate": {
+              "gradient_l2": 7.7168560316258406,
+              "absolute_error_l2": 1.973231696182238e-14,
+              "relative_error_l2": 2.5570409608464656e-15,
+              "max_absolute_error": 2.9976021664879227e-15
+            },
+            "per_input": {
+              "weight_1": {
+                "gradient_l2": 7.7168560316258406,
+                "absolute_error_l2": 1.973231696182238e-14,
+                "relative_error_l2": 2.5570409608464656e-15,
+                "max_absolute_error": 2.9976021664879227e-15
+              }
+            },
+            "reference_applied": true
+          },
+          "delta_seed_vjp": {
+            "aggregate": {
+              "gradient_l2": 7.71685603162584,
+              "absolute_error_l2": 0.0,
+              "relative_error_l2": 0.0,
+              "max_absolute_error": 0.0
+            },
+            "per_input": {
+              "weight_1": {
+                "gradient_l2": 7.71685603162584,
+                "absolute_error_l2": 0.0,
+                "relative_error_l2": 0.0,
+                "max_absolute_error": 0.0
+              }
+            },
+            "reference_applied": true
+          },
+          "loss_difference": {
+            "aggregate": {
+              "gradient_l2": 7.71685603162584,
+              "absolute_error_l2": 4.153517861435555e-15,
+              "relative_error_l2": 5.382396463551056e-16,
+              "max_absolute_error": 6.661338147750939e-16
+            },
+            "per_input": {
+              "weight_1": {
+                "gradient_l2": 7.71685603162584,
+                "absolute_error_l2": 4.153517861435555e-15,
+                "relative_error_l2": 5.382396463551056e-16,
+                "max_absolute_error": 6.661338147750939e-16
+              }
+            },
+            "reference_applied": true
+          }
+        },
+        "comparisons": {
+          "separate_vs_delta_seed": {
+            "absolute_l2": 1.973231696182238e-14,
+            "denominator_l2": 7.71685603162584,
+            "relative_l2": 2.5570409608464656e-15
+          },
+          "loss_difference_vs_delta_seed": {
+            "absolute_l2": 4.153517861435555e-15,
+            "denominator_l2": 7.71685603162584,
+            "relative_l2": 5.382396463551056e-16
+          }
+        },
+        "warnings": [
+          "The selected boundary and backward purity are caller assumptions; numerical checks cannot prove them.",
+          "Direct and separate paths receive different effective seed differences after boundary casting.",
+          "Loss/seed and boundary checks passed at the recorded tolerance; this is not proof of a complete shared boundary."
+        ]
+      },
+      "demo_only_error_decomposition": {
+        "description": "Exact fixed-state analytic VJP of the actual cast boundary seeds separates seed-cast error from subsequent backward/output error. These are vector differences; their norms are not additive.",
+        "separate_vjp": {
+          "seed_cast_only_absolute_l2": 4.153517861435555e-15,
+          "backward_and_output_rounding_absolute_l2": 1.8684301627216813e-14,
+          "total_absolute_l2": 1.973231696182238e-14,
+          "seed_cast_only_relative_l2": 5.382396463551056e-16,
+          "backward_and_output_rounding_relative_l2": 2.421232371142251e-15
+        },
+        "delta_seed_vjp": {
+          "seed_cast_only_absolute_l2": 0.0,
+          "backward_and_output_rounding_absolute_l2": 0.0,
+          "total_absolute_l2": 0.0,
+          "seed_cast_only_relative_l2": 0.0,
+          "backward_and_output_rounding_relative_l2": 0.0
+        }
+      }
+    },
+    {
+      "scale": 0.01,
+      "audit": {
+        "schema_version": "0.1",
+        "contract": "First-order VJPs at one supplied output; full loss gradients may include other paths.",
+        "environment": {
+          "python": "3.13.14",
+          "pytorch": "2.14.0+cu130",
+          "cuda_runtime": "13.0",
+          "device": "cpu",
+          "device_name": "AMD64",
+          "float32_matmul_precision": "highest",
+          "deterministic_algorithms": false,
+          "cuda_matmul_allow_tf32": false,
+          "cuda_bf16_reduced_precision_reduction": true
+        },
+        "output": {
+          "shape": [
+            16,
+            24
+          ],
+          "dtype": "float64"
+        },
+        "inputs": {
+          "weight_1": {
+            "shape": [
+              32,
+              32
+            ],
+            "dtype": "float64"
+          }
+        },
+        "seeds": {
+          "seed_a_input_dtype": "float64",
+          "seed_b_input_dtype": "float64",
+          "delta_source": "provided",
+          "delta_constructed_dtype": "float64",
+          "vjp_boundary_dtype": "float64",
+          "effective_a_l2": 18.669570964625194,
+          "effective_b_l2": 18.662060783976237,
+          "effective_direct_delta_l2": 0.20160918740699435,
+          "effective_separate_delta_l2": 0.20160918740699427,
+          "direct_delta_vs_separate_delta": {
+            "absolute_l2": 9.125989268813028e-16,
+            "denominator_l2": 0.20160918740699427,
+            "relative_l2": 4.5265741041801485e-15
+          }
+        },
+        "reference": {
+          "description": "Analytic float64 VJP of a two-linear-layer network at the fixed mask; input and second-layer weights are the saved BF16-representable operands. The target is the independently formed float64 alpha * perturbation.",
+          "gradient_l2": 0.771685603162584,
+          "dtypes": {
+            "weight_1": "float64"
+          }
+        },
+        "loss_checks": {
+          "atol": 1e-08,
+          "rtol": 0.0001,
+          "status": "passed_not_a_proof",
+          "reference_compatibility_asserted": true,
+          "checks": {
+            "seed_a_vs_loss": {
+              "absolute_l2": 0.0,
+              "scale_l2": 18.669570964625194,
+              "threshold": 0.0018669670964625194,
+              "passed": true
+            },
+            "seed_b_vs_loss": {
+              "absolute_l2": 0.0,
+              "scale_l2": 18.662060783976237,
+              "threshold": 0.0018662160783976236,
+              "passed": true
+            },
+            "loss_a_full_vs_output_boundary": {
+              "absolute_l2": 0.0,
+              "scale_l2": 70.42463208439717,
+              "threshold": 0.007042473208439717,
+              "passed": true
+            },
+            "loss_b_full_vs_output_boundary": {
+              "absolute_l2": 0.0,
+              "scale_l2": 70.41186139218881,
+              "threshold": 0.007041196139218882,
+              "passed": true
+            }
+          }
+        },
+        "methods": {
+          "separate_vjp": {
+            "aggregate": {
+              "gradient_l2": 0.7716856031625848,
+              "absolute_error_l2": 1.8634964790136116e-14,
+              "relative_error_l2": 2.414838985431995e-14,
+              "max_absolute_error": 3.0982161280945775e-15
+            },
+            "per_input": {
+              "weight_1": {
+                "gradient_l2": 0.7716856031625848,
+                "absolute_error_l2": 1.8634964790136116e-14,
+                "relative_error_l2": 2.414838985431995e-14,
+                "max_absolute_error": 3.0982161280945775e-15
+              }
+            },
+            "reference_applied": true
+          },
+          "delta_seed_vjp": {
+            "aggregate": {
+              "gradient_l2": 0.771685603162584,
+              "absolute_error_l2": 0.0,
+              "relative_error_l2": 0.0,
+              "max_absolute_error": 0.0
+            },
+            "per_input": {
+              "weight_1": {
+                "gradient_l2": 0.771685603162584,
+                "absolute_error_l2": 0.0,
+                "relative_error_l2": 0.0,
+                "max_absolute_error": 0.0
+              }
+            },
+            "reference_applied": true
+          },
+          "loss_difference": {
+            "aggregate": {
+              "gradient_l2": 0.7716856031625832,
+              "absolute_error_l2": 3.3877480827849052e-15,
+              "relative_error_l2": 4.3900625706906585e-15,
+              "max_absolute_error": 4.996003610813204e-16
+            },
+            "per_input": {
+              "weight_1": {
+                "gradient_l2": 0.7716856031625832,
+                "absolute_error_l2": 3.3877480827849052e-15,
+                "relative_error_l2": 4.3900625706906585e-15,
+                "max_absolute_error": 4.996003610813204e-16
+              }
+            },
+            "reference_applied": true
+          }
+        },
+        "comparisons": {
+          "separate_vs_delta_seed": {
+            "absolute_l2": 1.8634964790136116e-14,
+            "denominator_l2": 0.771685603162584,
+            "relative_l2": 2.414838985431995e-14
+          },
+          "loss_difference_vs_delta_seed": {
+            "absolute_l2": 3.3877480827849052e-15,
+            "denominator_l2": 0.771685603162584,
+            "relative_l2": 4.3900625706906585e-15
+          }
+        },
+        "warnings": [
+          "The selected boundary and backward purity are caller assumptions; numerical checks cannot prove them.",
+          "Direct and separate paths receive different effective seed differences after boundary casting.",
+          "Loss/seed and boundary checks passed at the recorded tolerance; this is not proof of a complete shared boundary."
+        ]
+      },
+      "demo_only_error_decomposition": {
+        "description": "Exact fixed-state analytic VJP of the actual cast boundary seeds separates seed-cast error from subsequent backward/output error. These are vector differences; their norms are not additive.",
+        "separate_vjp": {
+          "seed_cast_only_absolute_l2": 3.3877480827849052e-15,
+          "backward_and_output_rounding_absolute_l2": 1.875436929111072e-14,
+          "total_absolute_l2": 1.8634964790136116e-14,
+          "seed_cast_only_relative_l2": 4.3900625706906585e-15,
+          "backward_and_output_rounding_relative_l2": 2.430312191163092e-14
+        },
+        "delta_seed_vjp": {
+          "seed_cast_only_absolute_l2": 0.0,
+          "backward_and_output_rounding_absolute_l2": 0.0,
+          "total_absolute_l2": 0.0,
+          "seed_cast_only_relative_l2": 0.0,
+          "backward_and_output_rounding_relative_l2": 0.0
+        }
+      }
+    },
+    {
+      "scale": 0.001,
+      "audit": {
+        "schema_version": "0.1",
+        "contract": "First-order VJPs at one supplied output; full loss gradients may include other paths.",
+        "environment": {
+          "python": "3.13.14",
+          "pytorch": "2.14.0+cu130",
+          "cuda_runtime": "13.0",
+          "device": "cpu",
+          "device_name": "AMD64",
+          "float32_matmul_precision": "highest",
+          "deterministic_algorithms": false,
+          "cuda_matmul_allow_tf32": false,
+          "cuda_bf16_reduced_precision_reduction": true
+        },
+        "output": {
+          "shape": [
+            16,
+            24
+          ],
+          "dtype": "float64"
+        },
+        "inputs": {
+          "weight_1": {
+            "shape": [
+              32,
+              32
+            ],
+            "dtype": "float64"
+          }
+        },
+        "seeds": {
+          "seed_a_input_dtype": "float64",
+          "seed_b_input_dtype": "float64",
+          "delta_source": "provided",
+          "delta_constructed_dtype": "float64",
+          "vjp_boundary_dtype": "float64",
+          "effective_a_l2": 18.662713931013858,
+          "effective_b_l2": 18.662060783976237,
+          "effective_direct_delta_l2": 0.020160918740699432,
+          "effective_separate_delta_l2": 0.020160918740699398,
+          "direct_delta_vs_separate_delta": {
+            "absolute_l2": 9.322879407613515e-16,
+            "denominator_l2": 0.020160918740699398,
+            "relative_l2": 4.6242334129313087e-14
+          }
+        },
+        "reference": {
+          "description": "Analytic float64 VJP of a two-linear-layer network at the fixed mask; input and second-layer weights are the saved BF16-representable operands. The target is the independently formed float64 alpha * perturbation.",
+          "gradient_l2": 0.07716856031625839,
+          "dtypes": {
+            "weight_1": "float64"
+          }
+        },
+        "loss_checks": {
+          "atol": 1e-08,
+          "rtol": 0.0001,
+          "status": "passed_not_a_proof",
+          "reference_compatibility_asserted": true,
+          "checks": {
+            "seed_a_vs_loss": {
+              "absolute_l2": 0.0,
+              "scale_l2": 18.662713931013858,
+              "threshold": 0.0018662813931013859,
+              "passed": true
+            },
+            "seed_b_vs_loss": {
+              "absolute_l2": 0.0,
+              "scale_l2": 18.662060783976237,
+              "threshold": 0.0018662160783976236,
+              "passed": true
+            },
+            "loss_a_full_vs_output_boundary": {
+              "absolute_l2": 0.0,
+              "scale_l2": 70.4127579901788,
+              "threshold": 0.007041285799017881,
+              "passed": true
+            },
+            "loss_b_full_vs_output_boundary": {
+              "absolute_l2": 0.0,
+              "scale_l2": 70.41186139218881,
+              "threshold": 0.007041196139218882,
+              "passed": true
+            }
+          }
+        },
+        "methods": {
+          "separate_vjp": {
+            "aggregate": {
+              "gradient_l2": 0.0771685603162587,
+              "absolute_error_l2": 1.785345641766822e-14,
+              "relative_error_l2": 2.3135660876009284e-13,
+              "max_absolute_error": 2.938187887435717e-15
+            },
+            "per_input": {
+              "weight_1": {
+                "gradient_l2": 0.0771685603162587,
+                "absolute_error_l2": 1.785345641766822e-14,
+                "relative_error_l2": 2.3135660876009284e-13,
+                "max_absolute_error": 2.938187887435717e-15
+              }
+            },
+            "reference_applied": true
+          },
+          "delta_seed_vjp": {
+            "aggregate": {
+              "gradient_l2": 0.07716856031625839,
+              "absolute_error_l2": 0.0,
+              "relative_error_l2": 0.0,
+              "max_absolute_error": 0.0
+            },
+            "per_input": {
+              "weight_1": {
+                "gradient_l2": 0.07716856031625839,
+                "absolute_error_l2": 0.0,
+                "relative_error_l2": 0.0,
+                "max_absolute_error": 0.0
+              }
+            },
+            "reference_applied": true
+          },
+          "loss_difference": {
+            "aggregate": {
+              "gradient_l2": 0.07716856031625834,
+              "absolute_error_l2": 3.6522555115783394e-15,
+              "relative_error_l2": 4.7328283650885446e-14,
+              "max_absolute_error": 4.49293380277993e-16
+            },
+            "per_input": {
+              "weight_1": {
+                "gradient_l2": 0.07716856031625834,
+                "absolute_error_l2": 3.6522555115783394e-15,
+                "relative_error_l2": 4.7328283650885446e-14,
+                "max_absolute_error": 4.49293380277993e-16
+              }
+            },
+            "reference_applied": true
+          }
+        },
+        "comparisons": {
+          "separate_vs_delta_seed": {
+            "absolute_l2": 1.785345641766822e-14,
+            "denominator_l2": 0.07716856031625839,
+            "relative_l2": 2.3135660876009284e-13
+          },
+          "loss_difference_vs_delta_seed": {
+            "absolute_l2": 3.6522555115783394e-15,
+            "denominator_l2": 0.07716856031625839,
+            "relative_l2": 4.7328283650885446e-14
+          }
+        },
+        "warnings": [
+          "The selected boundary and backward purity are caller assumptions; numerical checks cannot prove them.",
+          "Direct and separate paths receive different effective seed differences after boundary casting.",
+          "Loss/seed and boundary checks passed at the recorded tolerance; this is not proof of a complete shared boundary."
+        ]
+      },
+      "demo_only_error_decomposition": {
+        "description": "Exact fixed-state analytic VJP of the actual cast boundary seeds separates seed-cast error from subsequent backward/output error. These are vector differences; their norms are not additive.",
+        "separate_vjp": {
+          "seed_cast_only_absolute_l2": 3.6522555115783394e-15,
+          "backward_and_output_rounding_absolute_l2": 1.7217156090923063e-14,
+          "total_absolute_l2": 1.785345641766822e-14,
+          "seed_cast_only_relative_l2": 4.7328283650885446e-14,
+          "backward_and_output_rounding_relative_l2": 2.2311101853348477e-13
+        },
+        "delta_seed_vjp": {
+          "seed_cast_only_absolute_l2": 0.0,
+          "backward_and_output_rounding_absolute_l2": 0.0,
+          "total_absolute_l2": 0.0,
+          "seed_cast_only_relative_l2": 0.0,
+          "backward_and_output_rounding_relative_l2": 0.0
+        }
+      }
+    },
+    {
+      "scale": 0.0001,
+      "audit": {
+        "schema_version": "0.1",
+        "contract": "First-order VJPs at one supplied output; full loss gradients may include other paths.",
+        "environment": {
+          "python": "3.13.14",
+          "pytorch": "2.14.0+cu130",
+          "cuda_runtime": "13.0",
+          "device": "cpu",
+          "device_name": "AMD64",
+          "float32_matmul_precision": "highest",
+          "deterministic_algorithms": false,
+          "cuda_matmul_allow_tf32": false,
+          "cuda_bf16_reduced_precision_reduction": true
+        },
+        "output": {
+          "shape": [
+            16,
+            24
+          ],
+          "dtype": "float64"
+        },
+        "inputs": {
+          "weight_1": {
+            "shape": [
+              32,
+              32
+            ],
+            "dtype": "float64"
+          }
+        },
+        "seeds": {
+          "seed_a_input_dtype": "float64",
+          "seed_b_input_dtype": "float64",
+          "delta_source": "provided",
+          "delta_constructed_dtype": "float64",
+          "vjp_boundary_dtype": "float64",
+          "effective_a_l2": 18.66212511960493,
+          "effective_b_l2": 18.662060783976237,
+          "effective_direct_delta_l2": 0.0020160918740699434,
+          "effective_separate_delta_l2": 0.0020160918740699087,
+          "direct_delta_vs_separate_delta": {
+            "absolute_l2": 9.42009659546264e-16,
+            "denominator_l2": 0.0020160918740699087,
+            "relative_l2": 4.672454026832704e-13
+          }
+        },
+        "reference": {
+          "description": "Analytic float64 VJP of a two-linear-layer network at the fixed mask; input and second-layer weights are the saved BF16-representable operands. The target is the independently formed float64 alpha * perturbation.",
+          "gradient_l2": 0.007716856031625839,
+          "dtypes": {
+            "weight_1": "float64"
+          }
+        },
+        "loss_checks": {
+          "atol": 1e-08,
+          "rtol": 0.0001,
+          "status": "passed_not_a_proof",
+          "reference_compatibility_asserted": true,
+          "checks": {
+            "seed_a_vs_loss": {
+              "absolute_l2": 0.0,
+              "scale_l2": 18.66212511960493,
+              "threshold": 0.001866222511960493,
+              "passed": true
+            },
+            "seed_b_vs_loss": {
+              "absolute_l2": 0.0,
+              "scale_l2": 18.662060783976237,
+              "threshold": 0.0018662160783976236,
+              "passed": true
+            },
+            "loss_a_full_vs_output_boundary": {
+              "absolute_l2": 0.0,
+              "scale_l2": 70.41194724669297,
+              "threshold": 0.007041204724669297,
+              "passed": true
+            },
+            "loss_b_full_vs_output_boundary": {
+              "absolute_l2": 0.0,
+              "scale_l2": 70.41186139218881,
+              "threshold": 0.007041196139218882,
+              "passed": true
+            }
+          }
+        },
+        "methods": {
+          "separate_vjp": {
+            "aggregate": {
+              "gradient_l2": 0.007716856031626977,
+              "absolute_error_l2": 1.794926433868194e-14,
+              "relative_error_l2": 2.325981496236398e-12,
+              "max_absolute_error": 2.6599816099759366e-15
+            },
+            "per_input": {
+              "weight_1": {
+                "gradient_l2": 0.007716856031626977,
+                "absolute_error_l2": 1.794926433868194e-14,
+                "relative_error_l2": 2.325981496236398e-12,
+                "max_absolute_error": 2.6599816099759366e-15
+              }
+            },
+            "reference_applied": true
+          },
+          "delta_seed_vjp": {
+            "aggregate": {
+              "gradient_l2": 0.007716856031625839,
+              "absolute_error_l2": 0.0,
+              "relative_error_l2": 0.0,
+              "max_absolute_error": 0.0
+            },
+            "per_input": {
+              "weight_1": {
+                "gradient_l2": 0.007716856031625839,
+                "absolute_error_l2": 0.0,
+                "relative_error_l2": 0.0,
+                "max_absolute_error": 0.0
+              }
+            },
+            "reference_applied": true
+          },
+          "loss_difference": {
+            "aggregate": {
+              "gradient_l2": 0.007716856031625689,
+              "absolute_error_l2": 3.5104550327750856e-15,
+              "relative_error_l2": 4.549074154536843e-13,
+              "max_absolute_error": 4.3725873616340394e-16
+            },
+            "per_input": {
+              "weight_1": {
+                "gradient_l2": 0.007716856031625689,
+                "absolute_error_l2": 3.5104550327750856e-15,
+                "relative_error_l2": 4.549074154536843e-13,
+                "max_absolute_error": 4.3725873616340394e-16
+              }
+            },
+            "reference_applied": true
+          }
+        },
+        "comparisons": {
+          "separate_vs_delta_seed": {
+            "absolute_l2": 1.794926433868194e-14,
+            "denominator_l2": 0.007716856031625839,
+            "relative_l2": 2.325981496236398e-12
+          },
+          "loss_difference_vs_delta_seed": {
+            "absolute_l2": 3.5104550327750856e-15,
+            "denominator_l2": 0.007716856031625839,
+            "relative_l2": 4.549074154536843e-13
+          }
+        },
+        "warnings": [
+          "The selected boundary and backward purity are caller assumptions; numerical checks cannot prove them.",
+          "Direct and separate paths receive different effective seed differences after boundary casting.",
+          "Loss/seed and boundary checks passed at the recorded tolerance; this is not proof of a complete shared boundary."
+        ]
+      },
+      "demo_only_error_decomposition": {
+        "description": "Exact fixed-state analytic VJP of the actual cast boundary seeds separates seed-cast error from subsequent backward/output error. These are vector differences; their norms are not additive.",
+        "separate_vjp": {
+          "seed_cast_only_absolute_l2": 3.5104550327750856e-15,
+          "backward_and_output_rounding_absolute_l2": 1.7599621436778996e-14,
+          "total_absolute_l2": 1.794926433868194e-14,
+          "seed_cast_only_relative_l2": 4.549074154536843e-13,
+          "backward_and_output_rounding_relative_l2": 2.2806725128278685e-12
+        },
+        "delta_seed_vjp": {
+          "seed_cast_only_absolute_l2": 0.0,
+          "backward_and_output_rounding_absolute_l2": 0.0,
+          "total_absolute_l2": 0.0,
+          "seed_cast_only_relative_l2": 0.0,
+          "backward_and_output_rounding_relative_l2": 0.0
+        }
+      }
+    }
+  ]
+}
