@@ -77,11 +77,26 @@ guarantee. Compare the ordinary loss-difference path as well.
 
 ## A real-model case
 
-The [Qwen2.5 Full SC vs Top-k case](docs/qwen-case.md) runs the audit on one
-fixed response and one parameter matrix. Its `q` is reconstructed; it is not
-a replay of the original vLLM/verl state. The FP64 reference covers a
-conditional local linear VJP, not the full network. Model weights are not
-included.
+In one [Qwen2.5-0.5B-Instruct case](docs/qwen-case.md), we compared Full SC
+with Top-k on an RTX 5060 using BF16. The table shows the L2 norm of the
+gradient difference for layer 12 `q_proj.weight`:
+
+| Backward path | Full − Top-32 | Full − Top-128 |
+| --- | ---: | ---: |
+| Separate VJPs, then subtract | 0.0102404 | 0.00926747 |
+| Backward of the loss difference | 0.000667240 | 0.000296265 |
+| Direct difference-seed VJP | 0.000664168 | 0.000298146 |
+
+Relative to the direct-seed result, the separate-path **vector difference**
+is about 15.9× and 31.0× its norm; the loss-difference path differs by 1.37%
+and 1.42%. These measure disagreement between paths, not error against a
+full-model ground truth or a speedup. A conditional FP64 reference gives about
+0.166% relative error for the direct path's final linear weight VJP only.
+
+This is one fixed response and one parameter matrix. The case reconstructs
+`q` rather than replaying the original vLLM/verl state; it does not establish
+a training benefit. See the [case report](docs/qwen-case.md) for the reference,
+limitations and reproduction instructions. Model weights are not included.
 
 ## Scope
 
